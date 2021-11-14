@@ -256,3 +256,9 @@ touchpad virtual
 		</div>
 	}
 	game.touchpad(id joy ,set left,set top);
+
+Create sprite
+	  
+	
+        Nandraki.create_sprite("player","player.png",64,64,32,50);
+
