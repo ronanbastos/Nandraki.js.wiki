@@ -268,7 +268,9 @@ Create sprite
 img frame
       
      //img_frame(img_id,width,height,math frame,start frame,end frame,rest frame)
-     
+ 
+    anim="run";
+    
     if(anim=="run"){
 
 		game.img_frame("img_player",64,64,6,frame++,13,10);
