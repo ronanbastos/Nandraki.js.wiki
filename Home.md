@@ -257,15 +257,22 @@ touchpad virtual
 	}
 	game.touchpad(id joy ,set left,set top);
 
+
 Create sprite
     
     //create_sprite(id,img,width,height,left,top)
     
     Nandraki.create_sprite("player","player.png",64,64,32,50);
-    
+   
+ 
+img frame
+      
+     //img_frame(img_id,width,height,math frame,start frame,end frame,rest frame)
+     
     if(anim=="run"){
 
 		game.img_frame("img_player",64,64,6,frame++,13,10);
 	 	if(frame==15)frame=10
 
 	}
+
