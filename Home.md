@@ -1,6 +1,6 @@
 Welcome to the Nandraki.js wiki!
 
-       [Alfa documentação 1.3.8 ultima versão ante do hard rest do codigo]
+[Alfa documentação 1.3.8 ultima versão ante do hard rest do codigo]
 
 Verficar Version
 
