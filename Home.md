@@ -259,7 +259,7 @@ touchpad virtual
 
 Create sprite
     
-    create_sprite(id,img,width,height,left,top)
+    //create_sprite(id,img,width,height,left,top)
     
     Nandraki.create_sprite("player","player.png",64,64,32,50);
     
