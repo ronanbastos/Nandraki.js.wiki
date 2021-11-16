@@ -1,6 +1,6 @@
-Welcome to the Nandraki.js wiki!
+Welcome to the Nandraki.js!
 
-[Alfa documentação 1.3.8 ultima versão ante do hard rest do codigo]
+       [Alfa documentação 1.4.0 ultima versão ante do hard rest do codigo para Beta]
 
 Verficar Version
 
@@ -8,72 +8,58 @@ Verficar Version
 	
 	
 Criar obj com Class Nandraki
-	
-	
-	// constructor(obj,id,txt,grav,vel,mas) 
-	
-	const parede_1 = new  Nandraki("parede","parede1","",0,0,0);
-	
-	//create_obj(obj,id,width,height,top,left,debug)
-	
-	Nandraki.create_obj(parede_1.obj,parede_1.id,"100px","500px","50px","900px",true);
-	
-	// UI sistem
-	
-	const txt = new Nandraki("h6","text","Pontos:");
-	Nandraki.create_ui(txt.obj,txt.id,"0px","0px","0px","50px",debug);
-	ui_ponto = document.getElementById(txt.id);
-
-	const txt_pontos = new Nandraki("h6","pontos","0");
-	Nandraki.create_ui(txt_pontos.obj,txt_pontos.id,"0px","0px","0px","90px",true);
-	pontos=100;
-	
-	///create_box(obj,id,width,height,top,left,debug)
-	
-	Nandraki.create_box(player,"player_box_body","10px","30px","0px","10px",true);
-	Nandraki.create_box(player,"player_box_head","10px","15px","0px","20px",true);
-
+	 
+	    //constructor(id,grav,vel,mas)
+	   //create_obj(id,width,height,top,left,debug)
+	  //create_ui(id,txt,width,height,top,left)
+	  
+	  Nandraki.create_obj("text",100,100,50,50,true);
+	  const txt = new Nandraki("text",0,0,0);	
+	  Nandraki.create_ui(txt.id," Hello, world!","100px","100px","50px","50px");	
+        
 Detectar colisão Nandraki.js
     
 
-    const chao = new  Nandraki("div","chao","");
-    Nandraki.create_obj(chao.obj,chao.id,"1500px","100px","550px","5px");	
+          Nandraki.create_obj("chao",100,100,50,50,true);
+	  const chao = new Nandraki("text",0,0,0);	
+	
    
-    const item = new  Nandraki("div","power","");
-    Nandraki.create_obj(item.obj,item.id,"1500px","100px","550px","5px");
-    
-    
-    
-    //game.coord(chao.id) = getBoundingClientRect() -> local do obj
-    chaolocal=game.coord(chao.obj);
-    powerlocal=game.coord(item.obj);
-    
+          Nandraki.create_obj("item",100,100,50,50,true);
+	  const item = new Nandraki("item",0,0,0);	
+	
 
-    // check_item_in_chao = true ou false dentro do update	
-    check_item_in_chao = game.colidir(chaolocal, powerlocal);
-    
-     if(check_item_in_chao == true){
-	    game.print("check true");
-	}
-    
+	  //game.coord(chao.body) = getBoundingClientRect() -> this.body=document.getElementById(this.id);
+	  chaolocal=game.coord(chao.body);
+	  powerlocal=game.coord(item.body);
+
+
+	   // check_item_in_chao = true ou false dentro do update	
+	   check_item_in_chao = game.colidir(chaolocal, powerlocal);
+
+	   if(check_item_in_chao == true){
+		    game.print("check true");
+		}
+
 
 Start game
 
-	     myjogo = {
+	      Nandraki.create_obj("text",100,100,50,50,true); 
+	      const txt = new Nandraki("text",0,0,0);	
+	      myjogo = {
+
+
 		 start : function(){
 
-		   const txt = new Nandraki("h1","text","Ola mundo!");
-		   Nandraki.create_ui(txt.obj,txt.id,"0px","100px","50px","50px");
 
-		   const txt2 = new Nandraki("h1","text",1+1);
-		   Nandraki.create_ui(txt2.obj,txt2.id,"0px","100px","50px","100px");
+		   Nandraki.create_ui(txt.id," Hello, world!","100px","100px","50px","50px");	
+
 
 		 },	
 	       }
 
 	     fps=60;	
 	     game.update(myjogo.start,fps);  
-	
+
 
 Criar canvas
 
@@ -90,32 +76,30 @@ Canvas Arc
 Criar barra de life 
 	
 	
-	//constructor(obj,id,txt) 
-	
-	const lifebarra = new  Nandraki("barra","life","");
-	
-	//create_obj(obj,id,width,height,top,left)
-	Nandraki.create_obj(lifebarra.obj,lifebarra.id,"100px","5px","15px","10px");
-
-	lifebarra.obj.style.background = "red";
-	const lifebarra2 = new  Nandraki("barra2","life2","");
-	Nandraki.create_obj(lifebarra2.obj,lifebarra2.id,"100px","5px","15px","10px");
+	         Nandraki.create_obj("barra1",100,10,100,50,true); 
+                 const barra1 = new Nandraki("barra1",0,0,0);
+	         Nandraki.create_obj("barra2",50,10,100,50,true); 
+       	         const barra2 = new Nandraki("barra2",0,0,0);
+	         barra2.body.style.background = "red";	
 
 Game Print
 
 	game.print("ola mundo"); 
 	
 
-Variavel de vertor{}
-
+force_obj function(id,x,y,rotate)
 	
-	game.variavel("test","ok");
-	game.print(variavel.test); //show = ok
-	
-	
+	  //  rotate true = translate3d("+x+"px,"+y+"px, 0px) rotateY(180deg)	
+	 //   rotate false = translate3d("+x+"px,"+y+"px, -0px) rotateY(0deg)
+	 
+	 game.force_obj(item1.id,0,item1.gravidade,true) 
+	 		
+	 
+	 
+	 
 Simples gravidade div dom
 
-		// old version 1.2.6
+		// old version 1.2.5
 		
 		chao = document.getElementById("chao");
 		item = document.getElementById("power");
@@ -140,24 +124,17 @@ Simples gravidade div dom
 		}
 	
 		
-		// version 1.3.7
+		// version 1.4.0
 		
 		const item1 = new  Nandraki("div","power1","test",0,5.5,10);
 		Nandraki.create_obj(item1.id,"30px","50px","50px","150px",true);
 		
-		localbloco=game.coord(bloco);
+		const chao = new  Nandraki("div","power1","test",0,5.5,10);
+		Nandraki.create_obj(item1.id,"30px","50px","50px","150px",true);
 		
-		check_item1_in_chao   =    game.colidir(localbloco,chaolocal);
-		if(check_item1_in_chao==true){	
-		  
-		  item1.gravidade=item1.gravidade;     		
+        	item1.gravidade+=item1.velocidade;
+	   	game.force_obj(item1.id,0,item1.gravidade,false);
 		
-		   }else{
-	
-        	  item1.gravidade+=item1.velocidade;
-	   	  game.force_obj(item1.id,0,item1.gravidade,false);
-		  
-		  }
 		
 		
 
@@ -256,8 +233,30 @@ touchpad virtual
 		<div id="joy">
 		</div>
 	}
-	game.touchpad(id joy ,set left,set top);
-
+	game.touchpad("joy" ,set left,set top);
+	stick=game.get_obj("stick");	
+	base=game.get_obj("base-stick");
+	
+	if(stick.offsetLeft == 32){
+	    anim="parado";
+	    di=di;	
+	}else if(stick.offsetLeft >= -10){
+		 anim="corre";
+		 di+=5;
+		 scala=1; 
+		 game.force_obj("player",di,up,false);
+	} 
+	else if(stick.offsetLeft < 50){
+		 anim="corre";
+	 
+	           di-=5;
+	     	 scala=-1;
+		 game.force_obj("player",di,up,true);
+	}
+	if(stick.offsetTop <= -1 ){
+		up-=0;
+	}
+	
 
 Create sprite
     
@@ -278,4 +277,23 @@ img frame
 	 	if(frame==15)frame=10
 
 	}
+	
+bd_save: function(variavel,value)
 
+         localStorage.setItem(variavel, value);
+
+   
+
+bd_load: function(variavel)
+
+	game.bd_load(variavel)
+   
+
+bd_remove: function(variavel)
+
+	game.bd_remove(variavel)
+   
+  
+bd_clear: function()
+
+	game.bd_clear();
