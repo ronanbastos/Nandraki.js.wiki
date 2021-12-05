@@ -99,32 +99,6 @@ force_obj function(id,x,y,rotate)
 	 
 Simples gravidade div dom
 
-		// old version 1.2.5
-		
-		chao = document.getElementById("chao");
-		item = document.getElementById("power");
-		topAtual2 = parseInt(item.style.top, 10);
-		leftAtual2 =  parseInt(item.style.left, 10);
-		gravidade2=10;
-		velocidade2=10;
-
-		chaolocal=game.coord(chao);
-		powerlocal=game.coord(item);
-		check_item_in_chao=  game.colidir(chaolocal, powerlocal);
-		
-		if(check_item_in_chao==true ){	
-
-			item.style.top = (topAtual2 + gravidade2 ) + 'px';
-
-		}else{
-
-			gravidade2 += velocidade2;
-			item.style.top = (topAtual2 + gravidade2) + 'px';
-
-		}
-	
-		
-		// version 1.4.0
 		
 		const item1 = new  Nandraki("div","power1","test",0,5.5,10);
 		Nandraki.create_obj(item1.id,"30px","50px","50px","150px",true);
@@ -135,7 +109,26 @@ Simples gravidade div dom
         	item1.gravidade+=item1.velocidade;
 	   	game.force_obj(item1.id,0,item1.gravidade,false);
 		
+               pulo=false;
+	       if(item1.up>=450){	
+	
+		pulo=false;		
+		item1.up=item1.up;        		
+	    		
+
+	        }
+	 
+	        else{
+	
+		pulo=true;
+		if(pulo==true){	
+				
+			item1.up+=10;
 		
+		
+		
+		   }	
+	         }
 		
 
 Click Mouse
